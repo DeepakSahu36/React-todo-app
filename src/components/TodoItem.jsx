@@ -1,6 +1,5 @@
-function TodoItem1() {
-  let todoName = "Buy Milk";
-  let todoDate = "14/10/2023";
+function TodoItem({todoItem}) {
+   let {todoName,todoDate} = todoItem
   return (
     
       <div class="row kg-row">
@@ -16,4 +15,4 @@ function TodoItem1() {
   );
 }
 
-export default TodoItem1;
+export default TodoItem;
