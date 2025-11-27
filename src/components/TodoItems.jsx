@@ -1,11 +1,17 @@
- import TodoItem from "./TodoItem"
- import styles from "./TodoItems.module.css"
-function TodoItems({todoItems}){
-  return(
-      <div className={styles.itemsContainer}>
-        {todoItems.map((item)=><TodoItem key={item.todoName} todoItem={item}/>)} 
-      </div>
-  )
+import TodoItem from "./TodoItem";
+import styles from "./TodoItems.module.css";
+function TodoItems({ todoItems, handleDeleteItem }) {
+  return (
+    <div className={styles.itemsContainer}>
+      {todoItems.map((item) => (
+        <TodoItem
+          key={item.todoName}
+          todoItem={item}
+          handleDeleteItem={handleDeleteItem}
+        />
+      ))}
+    </div>
+  );
 }
 
-export default TodoItems
+export default TodoItems;

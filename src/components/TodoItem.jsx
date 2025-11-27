@@ -1,13 +1,14 @@
-function TodoItem({todoItem}) {
+import { MdOutlineDeleteOutline } from "react-icons/md";
+function TodoItem({todoItem,handleDeleteItem}) {
    let {todoName,todoDate} = todoItem
   return (
     
-      <div class="row kg-row">
-        <div class="col-6">{todoName}</div>
-        <div class="col-4">{todoDate}</div>
-        <div class="col-2">
-          <button type="button" class="btn btn-danger kg-button">
-            Delete
+      <div className="row kg-row">
+        <div className="col-6">{todoName}</div>
+        <div className="col-4">{todoDate}</div>
+        <div className="col-2">
+          <button type="button" className="btn btn-danger kg-button" onClick={()=>handleDeleteItem(todoName)}>
+            <MdOutlineDeleteOutline />
           </button>
         </div>
       </div>
