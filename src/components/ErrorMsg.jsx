@@ -1,7 +1,7 @@
 function ErrorMsg({todoItems}){
 
 return <>
-{todoItems.length === 0 && <h2>No items here</h2>}
+<h2>{todoItems.length === 0 && <h2>No items here</h2>}</h2>
 </>
 }
 

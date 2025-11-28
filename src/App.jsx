@@ -7,32 +7,31 @@ import { useState } from "react";
 import ErrorMsg from "./components/ErrorMsg";
 
 function App() {
-  const [todoItems,setTodoItems] = useState([])
+  const [todoItems, setTodoItems] = useState([]);
 
-  const onNewItem = function(itemName,itemDate){
+  const onNewItem = function (itemName, itemDate) {
+   setTodoItems((curentTodoItems) => [
+      ...curentTodoItems,
+      {
+        todoName: itemName,
+        todoDate: itemDate,
+      },
+    ]);
+  };
 
-
-   let newTodoItems = [...todoItems,{
-    todoName : itemName,
-    todoDate :itemDate
-   }]
-
-setTodoItems(newTodoItems)
-
-  }
-
-  const handleDeleteItem = function(deleteItemName){
-    let updateList = todoItems.filter((item)=> item.todoName !== deleteItemName)
-    setTodoItems(updateList)
-  }
+  const handleDeleteItem = function (deleteItemName) {
+    
+    setTodoItems((currentList)=>currentList.filter(
+      (item) => item.todoName !== deleteItemName
+    ))
+  };
 
   return (
     <center className="todo-container">
       <AppName />
       <AddTodo handleNewItem={onNewItem} />
-      <ErrorMsg todoItems={todoItems}/>
+      <ErrorMsg todoItems={todoItems} />
       <TodoItems todoItems={todoItems} handleDeleteItem={handleDeleteItem} />
-  
     </center>
   );
 }
