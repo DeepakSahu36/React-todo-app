@@ -1,8 +1,11 @@
 import styles from "./AddTodo.module.css";
-import { useRef } from "react";
+import { useContext, useRef } from "react";
 import { MdAddHome } from "react-icons/md";
+import { TodoItemsContext } from "../store/todoItems-store";
 
-function AddTodo({ handleNewItem }) {
+function AddTodo() {
+    const {handleNewItem} = useContext(TodoItemsContext)
+
   let todoNameElement = useRef(null);
   let todoDateElement = useRef(null);
 
